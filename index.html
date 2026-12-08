@@ -655,6 +655,69 @@
     width: 100%;
   }
 
+  /* ---------- extra flourishes ---------- */
+  /* drifting aurora behind the hero */
+  header.hero::before {
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); opacity: 0.16; }
+    50%  { opacity: 0.24; }
+    100% { transform: translate(-90px, 50px) scale(1.25); opacity: 0.16; }
+  }
+  /* a second soft orb drifting the other way */
+  header.hero::after {
+    content: "";
+    position: absolute;
+    bottom: -120px; left: -160px;
+    width: 460px; height: 460px;
+    background: radial-gradient(circle at center, var(--accent-2) 0%, transparent 60%);
+    opacity: 0.12;
+    filter: blur(90px);
+    pointer-events: none;
+    animation: drift2 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(120px, -40px) scale(1.2); }
+  }
+
+  /* shimmering accent text in the hero */
+  .hero h1 .ital {
+    background: linear-gradient(100deg, var(--accent) 20%, var(--accent-2) 50%, var(--accent) 80%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 7s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: -220% 0; } }
+
+  /* cursor-following spotlight on cards */
+  .card { --mx: 50%; --my: 50%; }
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%);
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .card:hover::after { opacity: 1; }
+  .card > * { position: relative; z-index: 1; }
+
+  /* gentle float on the status dots */
+  nav .logo .pulse { animation: pulse 2.4s infinite, bob 3.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-3px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    header.hero::before, header.hero::after,
+    .hero h1 .ital, nav .logo .pulse { animation: none !important; }
+    .hero h1 .ital { -webkit-text-fill-color: var(--accent); }
+  }
+
   /* reveal on scroll */
   .reveal, .will-reveal {
     opacity: 0;
@@ -738,19 +801,19 @@
   <div class="wrap">
     <div class="stats-outer">
       <div class="stat">
-        <div class="num">3<span class="plus">+</span></div>
+        <div class="num"><span class="count" data-to="3">0</span><span class="plus">+</span></div>
         <div class="lbl">Years shipping<br>production Android</div>
       </div>
       <div class="stat">
-        <div class="num">6<span class="plus">+</span></div>
+        <div class="num"><span class="count" data-to="6">0</span><span class="plus">+</span></div>
         <div class="lbl">Qatar government<br>apps on Play Store</div>
       </div>
       <div class="stat">
-        <div class="num">35<span class="plus">%</span></div>
+        <div class="num"><span class="count" data-to="35">0</span><span class="plus">%</span></div>
         <div class="lbl">Faster feature<br>integration · Clean Arch</div>
       </div>
       <div class="stat">
-        <div class="num">20<span class="plus">%</span></div>
+        <div class="num"><span class="count" data-to="20">0</span><span class="plus">%</span></div>
         <div class="lbl">Lower memory<br>overhead · OkHttp</div>
       </div>
     </div>
@@ -1050,6 +1113,37 @@
 
   // hero is above the fold — show it immediately so the first frame is complete
   document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
+
+  // count-up stats
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      countObs.unobserve(el);
+      const to = parseInt(el.getAttribute('data-to'), 10);
+      if (reduceMotion) { el.textContent = to; return; }
+      const dur = 1200, start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.count').forEach(el => countObs.observe(el));
+
+  // cursor spotlight on cards
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
 
   // smooth scroll for anchor nav
   document.querySelectorAll('a[href^="#"]').forEach(a => {
