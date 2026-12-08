@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gokul Krishna — Android Developer</title>
-<meta name="claude:search" content="A bold modern portfolio for Gokul Krishna PR, an Android developer in Kerala with three-plus years shipping Kotlin and Jetpack Compose apps, including multiple Qatar government apps on Google Play. Has a huge type hero, a scrolling tech marquee, a stats row, a projects grid with Play Store links, a work timeline and a large contact call-to-action. Reads as a modern developer portfolio website, in the dark editorial / brutalist-type genre.">
+<meta name="claude:search" content="A bold modern portfolio for Gokul Krishna PR, an Android developer in Kerala with three-plus years shipping Kotlin and Jetpack Compose apps, including multiple Qatar government apps on Google Play. Has a huge type hero with a live-typing Kotlin code editor, a scrolling tech marquee, count-up stats, scroll-reveal animations, a projects grid with Play Store links, a work timeline, a skills grid including Google Play release and delivery, and a large contact call-to-action. Reads as a modern developer portfolio website, in the dark editorial / brutalist-type genre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -655,19 +655,156 @@
     width: 100%;
   }
 
-  /* reveal on load */
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+  /* ---------- code editor window ---------- */
+  .hero .stage {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 60px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule);
   }
-  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (max-width: 900px) {
+    .hero .stage { grid-template-columns: 1fr; gap: 32px; }
+  }
+  .hero .stage .lede-col p {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.35;
+    margin: 0 0 28px;
+    color: var(--bone-soft);
+  }
+  .hero .stage .lede-col p b { color: var(--bone); font-weight: 500; }
+
+  .code-window {
+    background: #0a0908;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,0.7);
+    font-family: var(--f-mono);
+    position: relative;
+  }
+  :root[data-theme="light"] .code-window,
+  :root:not([data-theme="dark"]) .code-window {
+    background: #16130f;
+    border-color: #2a251e;
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #16130f;
+    border-bottom: 1px solid #2a251e;
+  }
+  .code-bar .d { width: 11px; height: 11px; border-radius: 50%; }
+  .code-bar .d.r { background: #ff5f57; }
+  .code-bar .d.y { background: #febc2e; }
+  .code-bar .d.g { background: #28c840; }
+  .code-bar .file {
+    margin-left: 12px;
+    font-size: 12px;
+    color: #8a8178;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .code-bar .file::before {
+    content: "";
+    width: 12px; height: 12px;
+    background: var(--accent-2);
+    clip-path: polygon(20% 0, 100% 50%, 20% 100%, 35% 50%);
+    display: inline-block;
+  }
+  .code-body {
+    margin: 0;
+    padding: 22px 22px 26px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #e8e1d4;
+    white-space: pre-wrap;
+    min-height: 300px;
+    tab-size: 2;
+  }
+  @media (max-width: 440px) { .code-body { font-size: 12px; padding: 16px; } }
+  .code-body .ln { display: block; opacity: 0; transform: translateX(-6px); }
+  .code-body .ln.on { opacity: 1; transform: none; transition: opacity .35s ease, transform .35s ease; }
+  .tok-key { color: #ff8a5b; }
+  .tok-fn { color: #d4f45b; }
+  .tok-str { color: #8fd98f; }
+  .tok-com { color: #6b6458; font-style: italic; }
+  .tok-num { color: #f0b36b; }
+  .tok-type { color: #e7b4c8; }
+  .caret {
+    display: inline-block;
+    width: 8px; height: 16px;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    margin-left: 2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* status chip inside code window */
+  .code-status {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    border-top: 1px solid #2a251e;
+    background: #0d0b09;
+    font-size: 11px;
+    color: #8a8178;
+    opacity: 0;
+    transition: opacity .5s ease .2s;
+  }
+  .code-status.on { opacity: 1; }
+  .code-status .live {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #28c840;
+    box-shadow: 0 0 8px #28c840;
+    animation: pulse 2s infinite;
+  }
+  .code-status b { color: #c9c2b4; font-weight: 500; }
+
+  /* ---------- cursor glow ---------- */
+  .glow {
+    position: fixed;
+    top: 0; left: 0;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 65%);
+    opacity: 0.08;
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity .4s ease;
+    will-change: left, top;
+  }
+  @media (hover: none) { .glow { display: none; } }
+
+  /* count-up num keeps width */
+  .stat .num .count { font-variant-numeric: tabular-nums; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal, .will-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .reveal.in, .will-reveal.in { opacity: 1; transform: translateY(0); }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .reveal, .will-reveal { opacity: 1 !important; transform: none !important; transition: none; }
+    .code-body .ln { opacity: 1 !important; transform: none !important; }
+    .code-status { opacity: 1 !important; }
+    .caret { animation: none; }
+    .marquee-track { animation: none; }
   }
 </style>
 </head>
 <body>
+
+<div class="glow" id="glow" aria-hidden="true"></div>
 
 <nav class="top">
   <div class="wrap">
@@ -701,39 +838,52 @@
         <span class="outline">Developer</span><br>
         <span class="ital">who ships.</span>
       </h1>
-      <div class="sub reveal">
-        <p>I build production Kotlin and Jetpack Compose apps for <b>Qatar government</b> and enterprise — and I'm <b>weaving AI agents</b> into the flows users touch every day.</p>
-        <a class="cta" href="#contact">
-          <span>Start a project</span>
-          <span class="arrow">→</span>
-        </a>
+      <div class="stage">
+        <div class="lede-col reveal">
+          <p>I build production Kotlin and Jetpack Compose apps for <b>Qatar government</b> and enterprise — and I'm <b>weaving AI agents</b> into the flows users touch every day.</p>
+          <a class="cta" href="#contact">
+            <span>Start a project</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+        <div class="code-window reveal" aria-hidden="true">
+          <div class="code-bar">
+            <span class="d r"></span><span class="d y"></span><span class="d g"></span>
+            <span class="file">Portfolio.kt</span>
+          </div>
+          <pre class="code-body"><code id="codeTarget"></code><span class="caret" id="caret"></span></pre>
+          <div class="code-status" id="codeStatus">
+            <span class="live"></span>
+            <span><b>Build succeeded</b> · 6 apps shipped to Google Play</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <div class="marquee-item"><span>Kotlin</span><span class="star">✦</span><span>Jetpack Compose</span><span class="star">✦</span><span>Clean Architecture</span><span class="star">✦</span><span>Coroutines + Flow</span><span class="star">✦</span><span>Hilt</span><span class="star">✦</span><span>Room</span><span class="star">✦</span><span>Retrofit</span><span class="star">✦</span><span>AI Agents</span><span class="star">✦</span><span>MVVM</span><span class="star">✦</span><span>Material 3</span><span class="star">✦</span></div>
-      <div class="marquee-item"><span>Kotlin</span><span class="star">✦</span><span>Jetpack Compose</span><span class="star">✦</span><span>Clean Architecture</span><span class="star">✦</span><span>Coroutines + Flow</span><span class="star">✦</span><span>Hilt</span><span class="star">✦</span><span>Room</span><span class="star">✦</span><span>Retrofit</span><span class="star">✦</span><span>AI Agents</span><span class="star">✦</span><span>MVVM</span><span class="star">✦</span><span>Material 3</span><span class="star">✦</span></div>
+      <div class="marquee-item"><span>Kotlin</span><span class="star">✦</span><span>Jetpack Compose</span><span class="star">✦</span><span>Clean Architecture</span><span class="star">✦</span><span>Coroutines + Flow</span><span class="star">✦</span><span>Hilt</span><span class="star">✦</span><span>Room</span><span class="star">✦</span><span>Retrofit</span><span class="star">✦</span><span>AI Agents</span><span class="star">✦</span><span>Play Store Release</span><span class="star">✦</span><span>Material 3</span><span class="star">✦</span></div>
+      <div class="marquee-item"><span>Kotlin</span><span class="star">✦</span><span>Jetpack Compose</span><span class="star">✦</span><span>Clean Architecture</span><span class="star">✦</span><span>Coroutines + Flow</span><span class="star">✦</span><span>Hilt</span><span class="star">✦</span><span>Room</span><span class="star">✦</span><span>Retrofit</span><span class="star">✦</span><span>AI Agents</span><span class="star">✦</span><span>Play Store Release</span><span class="star">✦</span><span>Material 3</span><span class="star">✦</span></div>
     </div>
   </div>
 
   <div class="wrap">
     <div class="stats-outer">
       <div class="stat">
-        <div class="num">3<span class="plus">+</span></div>
+        <div class="num"><span class="count" data-to="3">0</span><span class="plus">+</span></div>
         <div class="lbl">Years shipping<br>production Android</div>
       </div>
       <div class="stat">
-        <div class="num">6<span class="plus">+</span></div>
+        <div class="num"><span class="count" data-to="6">0</span><span class="plus">+</span></div>
         <div class="lbl">Qatar government<br>apps on Play Store</div>
       </div>
       <div class="stat">
-        <div class="num">35<span class="plus">%</span></div>
+        <div class="num"><span class="count" data-to="35">0</span><span class="plus">%</span></div>
         <div class="lbl">Faster feature<br>integration · Clean Arch</div>
       </div>
       <div class="stat">
-        <div class="num">20<span class="plus">%</span></div>
+        <div class="num"><span class="count" data-to="20">0</span><span class="plus">%</span></div>
         <div class="lbl">Lower memory<br>overhead · OkHttp</div>
       </div>
     </div>
@@ -955,6 +1105,12 @@
           </div>
         </div>
         <div class="skill-box">
+          <h4>Release &amp; Delivery</h4>
+          <div class="items">
+            <span>Google Play Console</span><span>Play Store Deployment</span><span>Release Management</span><span>Staged Rollout</span><span>App Signing</span><span>App Bundles</span><span>CI/CD</span>
+          </div>
+        </div>
+        <div class="skill-box">
           <h4>Testing &amp; Perf</h4>
           <div class="items">
             <span>JUnit</span><span>Profiler</span><span>LeakCanary</span><span>Memory Opt</span>
@@ -963,7 +1119,7 @@
         <div class="skill-box">
           <h4>Tools</h4>
           <div class="items">
-            <span>Git</span><span>Gradle</span><span>Android Studio</span><span>Play Console</span><span>Linux CLI</span><span>Agile</span>
+            <span>Git</span><span>Gradle</span><span>Android Studio</span><span>Firebase</span><span>Linux CLI</span><span>Agile</span>
           </div>
         </div>
       </div>
@@ -1013,9 +1169,100 @@
     try { localStorage.setItem('theme', next); } catch(e) {}
   });
 
-  // reveal on scroll
-  const revealEls = document.querySelectorAll('.reveal');
-  revealEls.forEach(el => el.classList.add('in'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll reveal via IntersectionObserver
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .section-head, .card, .exp, .skill-box, .stat').forEach(el => {
+    if (!el.classList.contains('reveal')) el.classList.add('will-reveal');
+    io.observe(el);
+  });
+
+  // count-up stats
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      countObs.unobserve(el);
+      const to = parseInt(el.getAttribute('data-to'), 10);
+      if (reduceMotion) { el.textContent = to; return; }
+      const dur = 1100, start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.count').forEach(el => countObs.observe(el));
+
+  // typed Kotlin code in hero
+  const codeLines = [
+    '<span class="tok-key">@Composable</span>',
+    '<span class="tok-key">fun</span> <span class="tok-fn">Portfolio</span>(dev: <span class="tok-type">Developer</span>) {',
+    '    <span class="tok-key">val</span> apps = dev.shippedApps   <span class="tok-com">// 6+ on Google Play</span>',
+    '    <span class="tok-fn">Column</span>(Modifier.<span class="tok-fn">fillMaxSize</span>()) {',
+    '        <span class="tok-fn">Header</span>(name = <span class="tok-str">"Gokul Krishna"</span>)',
+    '        apps.<span class="tok-fn">forEach</span> { app -&gt;',
+    '            <span class="tok-fn">ReleaseCard</span>(',
+    '                app,',
+    '                onClick = { app.<span class="tok-fn">openPlayStore</span>() }',
+    '            )',
+    '        }',
+    '    }',
+    '}'
+  ];
+  const codeTarget = document.getElementById('codeTarget');
+  const caret = document.getElementById('caret');
+  const codeStatus = document.getElementById('codeStatus');
+  if (codeTarget) {
+    if (reduceMotion) {
+      codeTarget.innerHTML = codeLines.map(l => '<span class="ln on">' + l + '</span>').join('\n');
+      if (codeStatus) codeStatus.classList.add('on');
+    } else {
+      codeLines.forEach((l, i) => {
+        const span = document.createElement('span');
+        span.className = 'ln';
+        span.innerHTML = l || '&nbsp;';
+        codeTarget.appendChild(span);
+        if (i < codeLines.length - 1) codeTarget.appendChild(document.createTextNode('\n'));
+      });
+      const lineEls = codeTarget.querySelectorAll('.ln');
+      let i = 0;
+      const writeLine = () => {
+        if (i >= lineEls.length) {
+          if (caret) caret.style.display = 'none';
+          if (codeStatus) codeStatus.classList.add('on');
+          return;
+        }
+        lineEls[i].classList.add('on');
+        i++;
+        setTimeout(writeLine, 230);
+      };
+      setTimeout(writeLine, 500);
+    }
+  }
+
+  // cursor glow
+  const glow = document.getElementById('glow');
+  if (glow && window.matchMedia('(hover: hover)').matches) {
+    let gx = window.innerWidth / 2, gy = window.innerHeight / 2, tx = gx, ty = gy;
+    window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+    const follow = () => {
+      gx += (tx - gx) * 0.08;
+      gy += (ty - gy) * 0.08;
+      glow.style.left = gx + 'px';
+      glow.style.top = gy + 'px';
+      requestAnimationFrame(follow);
+    };
+    if (!reduceMotion) follow();
+  }
 
   // smooth scroll for anchor nav
   document.querySelectorAll('a[href^="#"]').forEach(a => {
