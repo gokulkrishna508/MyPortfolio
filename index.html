@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gokul Krishna — Android Developer</title>
-<meta name="claude:search" content="A bold modern portfolio for Gokul Krishna PR, an Android developer in Kerala with three-plus years shipping Kotlin and Jetpack Compose apps, including multiple Qatar government apps on Google Play. Has a huge type hero, a scrolling tech marquee, a stats row, a projects grid with Play Store links, a work timeline and a large contact call-to-action. Reads as a modern developer portfolio website, in the dark editorial / brutalist-type genre.">
+<meta name="claude:search" content="A bold modern portfolio for Gokul Krishna PR, an Android developer in Kerala with three-plus years shipping Kotlin and Jetpack Compose apps, including multiple Qatar government apps on Google Play. Has a huge type hero, a scrolling tech marquee, a stats row, a projects grid with Play Store links, a work timeline and a large contact call-to-action, with sections and cards that fade and slide up as you scroll. Reads as a modern developer portfolio website, in the dark editorial / brutalist-type genre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -655,15 +655,32 @@
     width: 100%;
   }
 
-  /* reveal on load */
-  .reveal {
+  /* reveal on scroll */
+  .reveal, .will-reveal {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(28px);
     transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
   }
-  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal.in, .will-reveal.in { opacity: 1; transform: translateY(0); }
+  /* stagger children within a group as it enters */
+  .project-grid.in .card,
+  .skills-wrap.in .skill-box,
+  .stats-outer.in .stat {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .project-grid.in .card:nth-child(1), .skills-wrap.in .skill-box:nth-child(1), .stats-outer.in .stat:nth-child(1) { animation-delay: .00s; }
+  .project-grid.in .card:nth-child(2), .skills-wrap.in .skill-box:nth-child(2), .stats-outer.in .stat:nth-child(2) { animation-delay: .07s; }
+  .project-grid.in .card:nth-child(3), .skills-wrap.in .skill-box:nth-child(3), .stats-outer.in .stat:nth-child(3) { animation-delay: .14s; }
+  .project-grid.in .card:nth-child(4), .skills-wrap.in .skill-box:nth-child(4), .stats-outer.in .stat:nth-child(4) { animation-delay: .21s; }
+  .project-grid.in .card:nth-child(n+5), .skills-wrap.in .skill-box:nth-child(n+5) { animation-delay: .28s; }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .reveal, .will-reveal { opacity: 1 !important; transform: none !important; transition: none; }
+    .project-grid.in .card, .skills-wrap.in .skill-box, .stats-outer.in .stat { opacity: 1 !important; transform: none !important; animation: none !important; }
   }
 </style>
 </head>
@@ -1014,8 +1031,25 @@
   });
 
   // reveal on scroll
-  const revealEls = document.querySelectorAll('.reveal');
-  revealEls.forEach(el => el.classList.add('in'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  // individual elements that slide up
+  document.querySelectorAll('.reveal, .section-head, .exp, .about-grid .side, .contact .big, .contact .links')
+    .forEach(el => {
+      if (!el.classList.contains('reveal')) el.classList.add('will-reveal');
+      io.observe(el);
+    });
+  // group containers whose children stagger in
+  document.querySelectorAll('.project-grid, .skills-wrap, .stats-outer')
+    .forEach(el => io.observe(el));
+
+  // hero is above the fold — show it immediately so the first frame is complete
+  document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
 
   // smooth scroll for anchor nav
   document.querySelectorAll('a[href^="#"]').forEach(a => {
