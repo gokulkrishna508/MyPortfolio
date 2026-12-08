@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gokul Krishna — Android Developer</title>
+<meta name="claude:search" content="A bold modern portfolio for Gokul Krishna PR, an Android developer in Kerala with three-plus years shipping Kotlin and Jetpack Compose apps, including multiple Qatar government apps on Google Play. Has a huge type hero, a scrolling tech marquee, a stats row, a projects grid with Play Store links, a work timeline and a large contact call-to-action. Reads as a modern developer portfolio website, in the dark editorial / brutalist-type genre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* palette — warm ink base, bone cream, electric persimmon accent, soft lime */
+    --bg: #0d0c0a;
+    --bg-2: #15130f;
+    --surface: #1d1a15;
+    --rule: #2a251e;
+    --bone: #f4ede0;
+    --bone-soft: #c9c2b4;
+    --muted: #7a7366;
+    --accent: #ff5b1f;
+    --accent-2: #d4f45b;
+    color-scheme: dark;
+
+    --f-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --f-body: "IBM Plex Sans", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", monospace;
+
+    /* layout — asymmetric; full-bleed sections; max 1240 container with 48px side gutter */
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f4ede0;
+      --bg-2: #ebe3d3;
+      --surface: #e2d9c6;
+      --rule: #c9bda4;
+      --bone: #141210;
+      --bone-soft: #3a342c;
+      --muted: #726956;
+      --accent: #d94611;
+      --accent-2: #5b6f1a;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f4ede0;
+    --bg-2: #ebe3d3;
+    --surface: #e2d9c6;
+    --rule: #c9bda4;
+    --bone: #141210;
+    --bone-soft: #3a342c;
+    --muted: #726956;
+    --accent: #d94611;
+    --accent-2: #5b6f1a;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--bone);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+  /* ---------- nav ---------- */
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    backdrop-filter: blur(16px);
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    border-bottom: 1px solid var(--rule);
+  }
+  nav.top .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 64px;
+  }
+  nav .logo {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  nav .logo .pulse {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent); }
+    70% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent-2) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 0%, transparent); }
+  }
+  nav .menu { display: flex; gap: 32px; font-family: var(--f-mono); font-size: 12px; color: var(--bone-soft); }
+  nav .menu a { position: relative; padding: 4px 0; }
+  nav .menu a:hover { color: var(--bone); }
+  nav .menu a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .3s ease;
+  }
+  nav .menu a:hover::after { transform: scaleX(1); }
+  nav .right { display: flex; gap: 20px; align-items: center; }
+  nav .toggle {
+    background: transparent; border: 1px solid var(--rule); color: var(--bone);
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--f-mono); font-size: 14px;
+    transition: border-color .2s, transform .2s;
+  }
+  nav .toggle:hover { border-color: var(--accent); transform: rotate(180deg); }
+  @media (max-width: 720px) { nav .menu { display: none; } }
+
+  /* ---------- hero ---------- */
+  header.hero {
+    padding: 160px 0 100px;
+    position: relative;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    top: 120px;
+    right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle at center, var(--accent) 0%, transparent 60%);
+    opacity: 0.18;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero .meta {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .hero .meta .dot { display: inline-flex; align-items: center; gap: 8px; }
+  .hero .meta .dot b {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 10px var(--accent-2);
+  }
+  .hero h1 {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(60px, 13vw, 190px);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .hero h1 .ital {
+    font-style: italic; font-weight: 400;
+    color: var(--accent);
+    font-family: var(--f-display);
+  }
+  .hero h1 .outline {
+    -webkit-text-stroke: 2px var(--bone);
+    color: transparent;
+    font-weight: 400;
+  }
+  .hero .sub {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+    margin-top: 60px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 720px) {
+    .hero .sub { grid-template-columns: 1fr; gap: 24px; }
+  }
+  .hero .sub p {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.35;
+    max-width: 44ch;
+    margin: 0;
+    color: var(--bone-soft);
+  }
+  .hero .sub p b { color: var(--bone); font-weight: 500; }
+  .hero .cta {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 28px;
+    background: var(--accent);
+    color: #1a0e08;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 999px;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+    box-shadow: 0 12px 40px -12px var(--accent);
+    white-space: nowrap;
+  }
+  .hero .cta:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 18px 50px -12px var(--accent); }
+  .hero .cta .arrow { transition: transform .25s; }
+  .hero .cta:hover .arrow { transform: translateX(4px); }
+
+  /* ---------- marquee ---------- */
+  .marquee {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-2);
+    overflow: hidden;
+    padding: 22px 0;
+    position: relative;
+  }
+  .marquee::before, .marquee::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none;
+  }
+  .marquee::before { left: 0; background: linear-gradient(90deg, var(--bg-2), transparent); }
+  .marquee::after { right: 0; background: linear-gradient(-90deg, var(--bg-2), transparent); }
+  .marquee-track {
+    display: flex; gap: 60px;
+    animation: scroll 40s linear infinite;
+    width: max-content;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    color: var(--bone);
+    display: flex; align-items: center; gap: 60px;
+    white-space: nowrap;
+  }
+  .marquee-item .star { color: var(--accent); font-size: 20px; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
+
+  /* ---------- stats ---------- */
+  .stats {
+    padding: 100px 0 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stats .wrap-cell {
+    background: var(--bg);
+    padding: 56px 32px;
+  }
+  .stats-outer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    margin: 20px 0 0;
+  }
+  @media (max-width: 760px) {
+    .stats-outer { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat {
+    background: var(--bg);
+    padding: 40px 28px;
+  }
+  .stat .num {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--bone);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 14px;
+  }
+  .stat .num .plus { color: var(--accent); }
+  .stat .lbl {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ---------- section header ---------- */
+  section { padding: 120px 0; position: relative; }
+  .section-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: baseline;
+    margin-bottom: 60px;
+  }
+  .section-head .tag {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    white-space: nowrap;
+    padding-top: 14px;
+  }
+  .section-head h2 {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(40px, 6.5vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .section-head h2 .ital {
+    font-style: italic; font-weight: 400; color: var(--accent);
+  }
+  @media (max-width: 640px) {
+    .section-head { grid-template-columns: 1fr; gap: 12px; }
+    .section-head .tag { padding-top: 0; }
+  }
+
+  /* ---------- about ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .about-grid .prose p {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.35;
+    margin: 0 0 20px;
+    color: var(--bone);
+  }
+  .about-grid .prose p:last-child { margin-bottom: 0; }
+  .about-grid .prose em { color: var(--accent); font-style: italic; }
+  .about-grid .side {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    color: var(--bone-soft);
+    line-height: 1.7;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    align-self: start;
+  }
+  .about-grid .side h4 {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 16px;
+    margin: 0 0 18px;
+    color: var(--bone);
+    letter-spacing: 0;
+  }
+  .about-grid .side ul { list-style: none; padding: 0; margin: 0; }
+  .about-grid .side li {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0; border-bottom: 1px dashed var(--rule);
+  }
+  .about-grid .side li:last-child { border-bottom: none; }
+  .about-grid .side li b { font-weight: 400; color: var(--muted); }
+
+  /* ---------- projects ---------- */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 280px;
+  }
+  .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); }
+  .card .num {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  .card p {
+    color: var(--bone-soft);
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 24px;
+    max-width: 44ch;
+  }
+  .card .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .card .foot .link {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--accent);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .card .foot .link::after { content: "↗"; transition: transform .2s; }
+  .card:hover .foot .link::after { transform: translate(2px, -2px); }
+  .card .foot .link.none { color: var(--muted); }
+  .card .foot .link.none::after { content: "·"; }
+  .card .tag {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--bone-soft);
+  }
+  .card.feature {
+    grid-column: span 8;
+    background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--accent) 10%, var(--surface)) 100%);
+    min-height: 360px;
+  }
+  .card.feature h3 { font-size: clamp(36px, 4.5vw, 64px); }
+  .card.feature::before {
+    content: "";
+    position: absolute;
+    top: -40%; right: -20%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 60%);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .card.half { grid-column: span 4; }
+  .card.third { grid-column: span 4; }
+  @media (max-width: 960px) {
+    .card.feature, .card.half, .card.third { grid-column: span 12; }
+  }
+
+  /* ---------- experience timeline ---------- */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .exp {
+    position: relative;
+    padding: 0 0 60px 48px;
+  }
+  .exp:last-child { padding-bottom: 0; }
+  .exp::before {
+    content: "";
+    position: absolute;
+    left: 6px; top: 14px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  .exp-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 20px; flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .exp-head h3 {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .exp-head .when {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+  }
+  .exp .org {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .exp ul {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 10px;
+  }
+  .exp li {
+    font-size: 15.5px;
+    color: var(--bone-soft);
+    line-height: 1.55;
+    padding-left: 18px;
+    position: relative;
+  }
+  .exp li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--f-mono);
+  }
+  .exp li b {
+    font-weight: 600;
+    color: var(--bone);
+  }
+  .exp li b.m {
+    color: var(--accent-2);
+    background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  /* ---------- skills ---------- */
+  .skills-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 860px) { .skills-wrap { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .skills-wrap { grid-template-columns: 1fr; } }
+  .skill-box {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 28px;
+    transition: border-color .25s, background .25s;
+  }
+  .skill-box:hover { border-color: var(--accent); }
+  .skill-box h4 {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin: 0 0 18px;
+  }
+  .skill-box .items {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .skill-box .items span {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--bone);
+    padding: 4px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    transition: background .2s, color .2s;
+  }
+  .skill-box .items span:hover {
+    background: var(--bone);
+    color: var(--bg);
+    border-color: var(--bone);
+  }
+
+  /* ---------- contact ---------- */
+  .contact {
+    padding: 160px 0 120px;
+    position: relative;
+    text-align: left;
+  }
+  .contact::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 80%; height: 500px;
+    background: radial-gradient(ellipse at center, var(--accent) 0%, transparent 60%);
+    opacity: 0.12;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .contact .big {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(52px, 11vw, 160px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin: 0 0 40px;
+    text-wrap: balance;
+  }
+  .contact .big .ital { font-style: italic; color: var(--accent); font-weight: 400; }
+  .contact .links {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    position: relative;
+  }
+  .contact .links a {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 24px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: var(--f-mono);
+    font-size: 13px;
+    transition: all .2s;
+  }
+  .contact .links a.primary {
+    background: var(--accent);
+    color: #1a0e08;
+    border-color: var(--accent);
+  }
+  .contact .links a:hover {
+    background: var(--bone);
+    color: var(--bg);
+    border-color: var(--bone);
+    transform: translateY(-2px);
+  }
+  .contact .links a.primary:hover {
+    background: var(--bone);
+  }
+
+  /* ---------- footer ---------- */
+  footer.site {
+    padding: 40px 0;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer.site .wrap {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    width: 100%;
+  }
+
+  /* reveal on load */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <span class="pulse" aria-hidden="true"></span>
+    </a>
+    <div class="menu">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="right">
+      <button class="toggle" id="themeToggle" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="meta reveal">
+        <span class="dot"><b></b> Available · Q1 2026</span>
+        <span>Kerala, India</span>
+        <span>3+ yrs · 6+ gov apps</span>
+      </div>
+      <h1 class="reveal">
+        Android<br>
+        <span class="outline">Developer</span><br>
+        <span class="ital">who ships.</span>
+      </h1>
+      <div class="sub reveal">
+        <p>I build production Kotlin and Jetpack Compose apps for <b>Qatar government</b> and enterprise — and I'm <b>weaving AI agents</b> into the flows users touch every day.</p>
+        <a class="cta" href="#contact">
+          <span>Start a project</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>Kotlin</span><span class="star">✦</span><span>Jetpack Compose</span><span class="star">✦</span><span>Clean Architecture</span><span class="star">✦</span><span>Coroutines + Flow</span><span class="star">✦</span><span>Hilt</span><span class="star">✦</span><span>Room</span><span class="star">✦</span><span>Retrofit</span><span class="star">✦</span><span>AI Agents</span><span class="star">✦</span><span>MVVM</span><span class="star">✦</span><span>Material 3</span><span class="star">✦</span></div>
+      <div class="marquee-item"><span>Kotlin</span><span class="star">✦</span><span>Jetpack Compose</span><span class="star">✦</span><span>Clean Architecture</span><span class="star">✦</span><span>Coroutines + Flow</span><span class="star">✦</span><span>Hilt</span><span class="star">✦</span><span>Room</span><span class="star">✦</span><span>Retrofit</span><span class="star">✦</span><span>AI Agents</span><span class="star">✦</span><span>MVVM</span><span class="star">✦</span><span>Material 3</span><span class="star">✦</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats-outer">
+      <div class="stat">
+        <div class="num">3<span class="plus">+</span></div>
+        <div class="lbl">Years shipping<br>production Android</div>
+      </div>
+      <div class="stat">
+        <div class="num">6<span class="plus">+</span></div>
+        <div class="lbl">Qatar government<br>apps on Play Store</div>
+      </div>
+      <div class="stat">
+        <div class="num">35<span class="plus">%</span></div>
+        <div class="lbl">Faster feature<br>integration · Clean Arch</div>
+      </div>
+      <div class="stat">
+        <div class="num">20<span class="plus">%</span></div>
+        <div class="lbl">Lower memory<br>overhead · OkHttp</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">01 · About</span>
+        <h2>Builder of apps <span class="ital">people actually use.</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="prose">
+          <p>I'm <b style="font-weight:500">Gokul Krishna</b> — an Android developer at <em>Appstation</em>, working out of Kerala on apps shipped to millions across Qatar.</p>
+          <p>My day-to-day is Kotlin, Jetpack Compose, Clean Architecture and Coroutines. Lately I've been integrating <em>conversational AI agents</em> directly into app flows and using Cursor AI and Google Antigravity to move from idea to Play Store, faster.</p>
+          <p>I care about modular code, a profiler-tuned app, and shipping.</p>
+        </div>
+        <aside class="side">
+          <h4>Quick facts</h4>
+          <ul>
+            <li><span>Role</span><b>Android Developer</b></li>
+            <li><span>Company</span><b>Appstation</b></li>
+            <li><span>Based in</span><b>Kerala, IN</b></li>
+            <li><span>Experience</span><b>3+ years</b></li>
+            <li><span>Education</span><b>BCA, MGU</b></li>
+            <li><span>Open to</span><b>Full-time · Remote</b></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">02 · Work</span>
+        <h2>Selected <span class="ital">projects.</span></h2>
+      </div>
+      <div class="project-grid">
+
+        <article class="card feature">
+          <div>
+            <div class="num">— 01 / Featured</div>
+            <h3>QWeather</h3>
+            <p>Weather forecasts for Qatar and international cities, with home-screen widgets and a conversational AI chatbot. Built with Jetpack Compose, Hilt and Room.</p>
+          </div>
+          <div class="foot">
+            <span class="tag">Compose · AI · Widgets</span>
+            <a class="link" href="https://play.google.com/store/apps/details?id=qa.applab.qweather">Open on Play Store</a>
+          </div>
+        </article>
+
+        <article class="card third">
+          <div>
+            <div class="num">— 02</div>
+            <h3>MOCI</h3>
+            <p>Ministry of Commerce and Industry, Qatar. Government services for citizens and businesses.</p>
+          </div>
+          <div class="foot">
+            <span class="tag">Gov · Services</span>
+            <a class="link" href="https://play.google.com/store/apps/details?id=com.mbt.mbt">Play Store</a>
+          </div>
+        </article>
+
+        <article class="card third">
+          <div>
+            <div class="num">— 03</div>
+            <h3>Invest Qatar</h3>
+            <p>The IPA's app for investors and businesses evaluating Qatar.</p>
+          </div>
+          <div class="foot">
+            <span class="tag">Fintech · Gov</span>
+            <a class="link" href="https://play.google.com/store/apps/details?id=com.investqatar.dashboard">Play Store</a>
+          </div>
+        </article>
+
+        <article class="card third">
+          <div>
+            <div class="num">— 04</div>
+            <h3>Education City</h3>
+            <p>Class registration, event ticketing and facility booking, with deep linking across flows.</p>
+          </div>
+          <div class="foot">
+            <span class="tag">Deep Links</span>
+            <a class="link" href="https://play.google.com/store/apps/details?id=com.educationcity.ecapp">Play Store</a>
+          </div>
+        </article>
+
+        <article class="card third">
+          <div>
+            <div class="num">— 05</div>
+            <h3>GCO</h3>
+            <p>Government Communications Office, Qatar. Custom graphs, views and a conversational AI agent integrated into the core flow.</p>
+          </div>
+          <div class="foot">
+            <span class="tag">AI · Custom Views</span>
+            <a class="link none">Internal</a>
+          </div>
+        </article>
+
+        <article class="card third">
+          <div>
+            <div class="num">— 06</div>
+            <h3>DAVOS</h3>
+            <p>Qatar at the World Economic Forum. Built for GCO with Jetpack Compose and Hilt.</p>
+          </div>
+          <div class="foot">
+            <span class="tag">Compose · Event</span>
+            <a class="link none">Event app</a>
+          </div>
+        </article>
+
+        <article class="card third">
+          <div>
+            <div class="num">— 07</div>
+            <h3>RAPID</h3>
+            <p>Fuel delivery and service station app, a Java client talking to a MySQL backend. Freelance build.</p>
+          </div>
+          <div class="foot">
+            <span class="tag">Java · Freelance</span>
+            <a class="link none">Case study</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">03 · Experience</span>
+        <h2>A track record of <span class="ital">shipping.</span></h2>
+      </div>
+      <div class="timeline">
+
+        <article class="exp">
+          <div class="exp-head">
+            <h3>Android Developer</h3>
+            <span class="when">Sep 2023 — Present</span>
+          </div>
+          <div class="org">Appstation Pvt. Ltd.</div>
+          <ul>
+            <li>Built and shipped core modules for Qatar government apps in <b>Kotlin, Compose and Hilt</b>, enabling full-module unit testing.</li>
+            <li>Implemented Clean Architecture across data / domain / presentation layers, cutting feature integration time by <b class="m">35%</b>.</li>
+            <li>Integrated AI agents and async chatbot workflows into core flows, lifting real-time query handling.</li>
+            <li>Optimized the networking stack with OkHttp + Retrofit — <b class="m">20%</b> less memory, <b class="m">30%</b> faster API parsing.</li>
+            <li>Replaced callbacks with Coroutines and Flow, preventing UI-thread blocking during high-traffic events.</li>
+            <li>Migrated local storage to Room and DataStore, improving data retrieval by <b class="m">30%</b>.</li>
+            <li>Profiled with Android Studio Profiler and LeakCanary, reducing frame render latency by <b class="m">15%</b>.</li>
+            <li>Accelerated delivery with Cursor AI and Google Antigravity.</li>
+          </ul>
+        </article>
+
+        <article class="exp">
+          <div class="exp-head">
+            <h3>Android Developer <span style="color:var(--muted);font-weight:300;font-style:italic">— Freelance</span></h3>
+            <span class="when">2021</span>
+          </div>
+          <div class="org">Safemax Fire and Safety Pvt. Ltd.</div>
+          <ul>
+            <li>Delivered a complete Android app in <b>Java</b> end-to-end — requirements, design, development, testing, release.</li>
+            <li>Built reusable, modular UI with XML layouts, Activities, Fragments and third-party libraries.</li>
+            <li>Ensured compatibility across Android API levels; managed source with Git.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">04 · Stack</span>
+        <h2>Tools of the <span class="ital">trade.</span></h2>
+      </div>
+      <div class="skills-wrap">
+        <div class="skill-box">
+          <h4>Languages</h4>
+          <div class="items">
+            <span>Kotlin</span><span>Java</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>UI</h4>
+          <div class="items">
+            <span>Jetpack Compose</span><span>Material 3</span><span>XML</span><span>Navigation</span><span>Widgets</span><span>Deep Links</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>Architecture</h4>
+          <div class="items">
+            <span>MVVM</span><span>Clean Arch</span><span>Modular</span><span>Repository</span><span>DI</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>Async &amp; State</h4>
+          <div class="items">
+            <span>Coroutines</span><span>Flow</span><span>StateFlow</span><span>LiveData</span><span>ViewModel</span><span>WorkManager</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>Data</h4>
+          <div class="items">
+            <span>Room</span><span>DataStore</span><span>Hilt</span><span>Firebase</span><span>FCM</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>Networking</h4>
+          <div class="items">
+            <span>Retrofit</span><span>OkHttp</span><span>REST</span><span>JSON</span><span>Gson</span><span>OAuth 2.0</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>AI &amp; Automation</h4>
+          <div class="items">
+            <span>Agent Integration</span><span>Conversational AI</span><span>Cursor AI</span><span>Antigravity</span><span>Prompting</span><span>MVP Connect</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>Testing &amp; Perf</h4>
+          <div class="items">
+            <span>JUnit</span><span>Profiler</span><span>LeakCanary</span><span>Memory Opt</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h4>Tools</h4>
+          <div class="items">
+            <span>Git</span><span>Gradle</span><span>Android Studio</span><span>Play Console</span><span>Linux CLI</span><span>Agile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2 class="big">Have an idea?<br><span class="ital">Let's ship it.</span></h2>
+      <div class="links">
+        <a class="primary" href="mailto:gokulkrishna508@gmail.com">
+          <span>✦</span> gokulkrishna508@gmail.com
+        </a>
+        <a href="tel:+918606771124">+91 86067 71124</a>
+        <a href="https://github.com/gokulkrishna508/">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/gokul-krishna-p-r-67ba60235">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 Gokul Krishna PR · Android Developer</div>
+    <div>Built with care in Kerala, India</div>
+  </div>
+</footer>
+
+<script>
+  // theme
+  const btn = document.getElementById('themeToggle');
+  try {
+    const stored = localStorage.getItem('theme');
+    if (stored === 'dark' || stored === 'light') {
+      document.documentElement.setAttribute('data-theme', stored);
+    }
+  } catch(e) {}
+  btn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    let next;
+    if (current === 'light') next = 'dark';
+    else if (current === 'dark') next = 'light';
+    else next = prefersLight ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e) {}
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach(el => el.classList.add('in'));
+
+  // smooth scroll for anchor nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length < 2) return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
